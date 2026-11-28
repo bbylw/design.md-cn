@@ -40,7 +40,16 @@ public/favicon.svg
 vite.config.ts        双入口 + Vite+ 配置
 ```
 
-构建为两个静态 HTML 入口，可直接部署到任意静态托管（GitHub Pages、Cloudflare Pages 等）。`CNAME` 保留为 `design-md.ndjp.net`。
+构建为两个静态 HTML 入口，可直接部署到任意静态托管（GitHub Pages、Cloudflare Pages 等）。
+
+## 部署
+
+仓库通过 GitHub Actions 发布：
+
+- `.github/workflows/ci.yml` — 在 pull request 上安装依赖、运行 `vp check` 与构建，并上传 `dist` 产物
+- `.github/workflows/deploy.yml` — 推送到 `main` 后构建并部署到 GitHub Pages
+
+首次启用时，在仓库 **Settings → Pages** 中把 Source 设为 **GitHub Actions**。自定义域名 `design-md.ndjp.net` 由 `public/CNAME` 带入构建产物，DNS 解析需保持在托管侧配置。
 
 ## 内容来源与许可
 
