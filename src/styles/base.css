@@ -268,17 +268,6 @@ pre {
   letter-spacing: 0;
 }
 
-.brand__cn {
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 0.75rem;
-  color: var(--slate);
-  letter-spacing: 0;
-  padding-left: 0.6rem;
-  margin-left: 0.1rem;
-  border-left: 1px solid var(--line);
-}
-
 .site-nav {
   display: flex;
   align-items: center;
@@ -339,9 +328,18 @@ pre {
 }
 
 .site-footer li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: 0.875rem;
   color: var(--slate);
   transition: color 0.2s var(--ease);
+}
+
+.link-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 .site-footer li a:hover {
@@ -377,10 +375,6 @@ pre {
 }
 
 @media (max-width: 560px) {
-  .brand__cn {
-    display: none;
-  }
-
   .site-footer__grid {
     grid-template-columns: 1fr;
     gap: 2rem;

@@ -35,7 +35,6 @@ export function SiteHeader({ variant = "landing" }: SiteHeaderProps) {
         <a className="brand" href="/" aria-label="DESIGN.md 中文站首页">
           <span className="brand__mark">D</span>
           <span>DESIGN.md</span>
-          <span className="brand__cn">中文</span>
         </a>
         <nav className="site-nav" aria-label="主导航">
           {links.map((link) => (
