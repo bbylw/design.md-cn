@@ -13,6 +13,10 @@ export default defineConfig({
     host: true,
     port: 3000,
   },
+  fmt: {
+    // README is the hand-maintained spec translation; keep its layout as-is.
+    ignorePatterns: ["README.md", "dist/**"],
+  },
   build: {
     rollupOptions: {
       input: {
