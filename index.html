@@ -277,7 +277,7 @@
             </div>
             <div class="space-y-3 py-6 border-t border-ink/[0.08]">
               <span class="font-grotesk text-3xl font-bold tracking-tighter text-ink">精确</span>
-              <p class="text-sm text-slate leading-relaxed">颜色、排版、间距、圆角——所有设计决策均可量化。</p>
+              <p class="text-sm text-slate leading-relaxed">颜色、排版、间距、圆角、动效——所有设计决策均可量化。</p>
             </div>
             <div class="space-y-3 py-6 border-t border-ink/[0.08]">
               <span class="font-grotesk text-3xl font-bold tracking-tighter text-ink">互操作</span>
@@ -325,9 +325,9 @@
           <div class="fade-in stagger-2 cli-step flex items-start gap-5 p-6 rounded-xl bg-white/[0.04] border border-white/[0.06]">
             <div class="space-y-2 min-w-0">
               <h3 class="font-grotesk font-semibold text-sm tracking-tight">导出令牌</h3>
-              <p class="text-sm text-limestone/40 leading-relaxed">输出为 Tailwind 主题或 W3C DTCG 格式。</p>
+              <p class="text-sm text-limestone/40 leading-relaxed">输出为 Tailwind v3 配置、Tailwind v4 主题或 W3C DTCG 格式。</p>
               <div class="mt-3 bg-ink rounded-lg px-4 py-3 overflow-x-auto">
-                <code class="text-sm text-limestone/80 whitespace-nowrap">npx @google/design.md export --format tailwind DESIGN.md</code>
+                <code class="text-sm text-limestone/80 whitespace-nowrap">npx @google/design.md export --format json-tailwind DESIGN.md</code>
               </div>
             </div>
           </div>
@@ -345,7 +345,7 @@
           <span class="fade-in font-grotesk text-xs font-medium tracking-[0.2em] uppercase text-terracotta">02 — 规范</span>
           <h2 class="fade-in stagger-1 mt-4 text-3xl lg:text-4xl font-bold tracking-tighter">文件结构</h2>
           <p class="fade-in stagger-2 mt-6 text-base text-slate leading-relaxed">
-            DESIGN.md 由两层构成：YAML 前置事项承载机器可读令牌，Markdown 正文承载人类可读原理。
+            DESIGN.md 由两层构成：YAML 设计令牌（文件顶部的 <code class="text-terracotta">---</code> 围栏，或穿插在每个章节中的 <code class="text-terracotta">```yaml</code> 代码块）承载机器可读令牌，Markdown 正文承载人类可读原理。
           </p>
           <!-- Section order -->
           <div class="fade-in stagger-3 mt-10 space-y-0 border-t border-ink/[0.08]">
@@ -381,11 +381,21 @@
             </div>
             <div class="flex items-baseline gap-4 py-3 border-b border-ink/[0.05] hover-row px-2">
               <span class="font-grotesk text-xs text-terracotta font-semibold w-6">7</span>
+              <span class="text-sm font-medium">动效与微交互</span>
+              <span class="text-xs text-slate ml-auto">动效与微交互、动效</span>
+            </div>
+            <div class="flex items-baseline gap-4 py-3 border-b border-ink/[0.05] hover-row px-2">
+              <span class="font-grotesk text-xs text-terracotta font-semibold w-6">8</span>
+              <span class="text-sm font-medium">语气与内容策略</span>
+              <span class="text-xs text-slate ml-auto"></span>
+            </div>
+            <div class="flex items-baseline gap-4 py-3 border-b border-ink/[0.05] hover-row px-2">
+              <span class="font-grotesk text-xs text-terracotta font-semibold w-6">9</span>
               <span class="text-sm font-medium">组件</span>
               <span class="text-xs text-slate ml-auto"></span>
             </div>
             <div class="flex items-baseline gap-4 py-3 border-b border-ink/[0.05] hover-row px-2">
-              <span class="font-grotesk text-xs text-terracotta font-semibold w-6">8</span>
+              <span class="font-grotesk text-xs text-terracotta font-semibold w-6">10</span>
               <span class="text-sm font-medium">注意事项</span>
               <span class="text-xs text-slate ml-auto"></span>
             </div>
@@ -399,14 +409,19 @@
               <pre class="p-6 text-sm leading-relaxed overflow-x-auto"><code><span class="text-terracotta-light">version</span><span class="text-slate">:</span> <span class="text-limestone/60">&lt;string&gt;</span>          <span class="text-slate/30"># 可选，当前: "alpha"</span>
 <span class="text-terracotta-light">name</span><span class="text-slate">:</span> <span class="text-limestone/60">&lt;string&gt;</span>
 <span class="text-terracotta-light">description</span><span class="text-slate">:</span> <span class="text-limestone/60">&lt;string&gt;</span>      <span class="text-slate/30"># 可选</span>
+<span class="text-terracotta-light">omitted</span><span class="text-slate">:</span> <span class="text-limestone/60">&lt;string[] | OmittedSection[]&gt;</span> <span class="text-slate/30"># 可选，有意省略的章节</span>
 <span class="text-terracotta-light">colors</span><span class="text-slate">:</span>
   <span class="text-limestone/60">&lt;token-name&gt;</span><span class="text-slate">:</span> <span class="text-limestone/60">&lt;Color&gt;</span>
+  <span class="text-limestone/60">&lt;group-name&gt;</span><span class="text-slate">:</span>            <span class="text-slate/30"># 可选嵌套分组</span>
+    <span class="text-limestone/60">&lt;token-name&gt;</span><span class="text-slate">:</span> <span class="text-limestone/60">&lt;Color&gt;</span>
 <span class="text-terracotta-light">typography</span><span class="text-slate">:</span>
   <span class="text-limestone/60">&lt;token-name&gt;</span><span class="text-slate">:</span> <span class="text-limestone/60">&lt;Typography&gt;</span>
 <span class="text-terracotta-light">rounded</span><span class="text-slate">:</span>
   <span class="text-limestone/60">&lt;scale-level&gt;</span><span class="text-slate">:</span> <span class="text-limestone/60">&lt;Dimension&gt;</span>
 <span class="text-terracotta-light">spacing</span><span class="text-slate">:</span>
   <span class="text-limestone/60">&lt;scale-level&gt;</span><span class="text-slate">:</span> <span class="text-limestone/60">&lt;Dimension | number&gt;</span>
+<span class="text-terracotta-light">motion</span><span class="text-slate">:</span>
+  <span class="text-limestone/60">&lt;token-name&gt;</span><span class="text-slate">:</span> <span class="text-limestone/60">&lt;Motion&gt;</span>
 <span class="text-terracotta-light">components</span><span class="text-slate">:</span>
   <span class="text-limestone/60">&lt;component-name&gt;</span><span class="text-slate">:</span>
     <span class="text-limestone/60">&lt;token-name&gt;</span><span class="text-slate">:</span> <span class="text-limestone/60">&lt;string | token reference&gt;</span></code></pre>
@@ -438,7 +453,7 @@
         <span class="fade-in font-grotesk text-xs font-medium tracking-[0.2em] uppercase text-terracotta">03 — 令牌类型</span>
         <h2 class="fade-in stagger-1 mt-4 text-3xl lg:text-4xl font-bold tracking-tighter">设计令牌一览</h2>
       </div>
-      <div class="fade-in stagger-2 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="fade-in stagger-2 grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
         <!-- Color -->
         <div class="token-card bg-limestone rounded-xl p-6 space-y-4 border border-ink/[0.04]">
           <div class="w-10 h-10 rounded-lg bg-ink flex items-center justify-center">
@@ -446,11 +461,11 @@
           </div>
           <div>
             <h3 class="font-grotesk font-semibold text-sm tracking-tight">颜色</h3>
-            <p class="text-xs text-slate mt-1 leading-relaxed">sRGB 十六进制格式</p>
+            <p class="text-xs text-slate mt-1 leading-relaxed">任意 CSS 颜色</p>
           </div>
           <div class="flex items-center gap-2">
             <div class="w-6 h-6 rounded bg-ink"></div>
-            <code class="font-grotesk text-xs text-slate">#1A1C1E</code>
+            <code class="font-grotesk text-xs text-slate">#1A1C1E · oklch()</code>
           </div>
         </div>
         <!-- Dimension -->
@@ -485,6 +500,17 @@
             <p class="text-xs text-slate mt-1 leading-relaxed">字体族、大小、字重</p>
           </div>
           <code class="font-grotesk text-xs text-slate block">fontFamily · fontSize …</code>
+        </div>
+        <!-- Motion -->
+        <div class="token-card bg-limestone rounded-xl p-6 space-y-4 border border-ink/[0.04]">
+          <div class="w-10 h-10 rounded-lg bg-ink flex items-center justify-center">
+            <svg class="w-5 h-5 text-limestone" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m0 0l-4.5-4.5m4.5 4.5l-4.5 4.5"/></svg>
+          </div>
+          <div>
+            <h3 class="font-grotesk font-semibold text-sm tracking-tight">动效</h3>
+            <p class="text-xs text-slate mt-1 leading-relaxed">时长、延迟、缓动</p>
+          </div>
+          <code class="font-grotesk text-xs text-slate block">100ms · ease-out</code>
         </div>
       </div>
       <!-- Color palette visualization -->
@@ -529,7 +555,10 @@
     <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
       <div class="section-rule mb-16"></div>
       <span class="fade-in font-grotesk text-xs font-medium tracking-[0.2em] uppercase text-terracotta">04 — CLI 参考</span>
-      <h2 class="fade-in stagger-1 mt-4 text-3xl lg:text-4xl font-bold tracking-tighter mb-12">命令行工具</h2>
+      <h2 class="fade-in stagger-1 mt-4 text-3xl lg:text-4xl font-bold tracking-tighter mb-4">命令行工具</h2>
+      <p class="fade-in stagger-2 mb-12 text-sm text-slate leading-relaxed max-w-[65ch]">
+        在 Windows/PowerShell 上，请改用无点别名：<code class="text-terracotta">npx -p @google/design.md designmd lint DESIGN.md</code>，以避免 <code class="text-terracotta">.md</code> 后缀与 Markdown 文件关联冲突。
+      </p>
 
       <div class="space-y-6">
         <!-- lint -->
@@ -597,12 +626,31 @@
           <div class="bg-limestone-dark rounded-xl border border-ink/[0.04] overflow-hidden">
             <div class="flex items-center gap-3 px-6 py-4 border-b border-ink/[0.06]">
               <span class="font-grotesk text-sm font-bold text-ink">export</span>
-              <span class="text-xs text-slate">导出为 Tailwind 或 DTCG 格式</span>
+              <span class="text-xs text-slate">导出为 Tailwind v3 / v4 或 DTCG 格式</span>
             </div>
             <div class="px-6 py-5">
               <div class="bg-ink rounded-lg px-5 py-4 overflow-x-auto">
-                <pre class="text-sm"><code><span class="text-terracotta-light">$</span> <span class="text-limestone/80">npx @google/design.md export --format tailwind DESIGN.md</span>
+                <pre class="text-sm"><code><span class="text-terracotta-light">$</span> <span class="text-limestone/80">npx @google/design.md export --format json-tailwind DESIGN.md</span>
+<span class="text-terracotta-light">$</span> <span class="text-limestone/80">npx @google/design.md export --format css-tailwind DESIGN.md</span>
 <span class="text-terracotta-light">$</span> <span class="text-limestone/80">npx @google/design.md export --format dtcg DESIGN.md</span></code></pre>
+              </div>
+              <div class="mt-4 grid sm:grid-cols-4 gap-4 text-xs">
+                <div class="space-y-1">
+                  <span class="font-grotesk font-semibold text-ink">json-tailwind</span>
+                  <p class="text-slate">Tailwind v3 <code class="text-terracotta">theme.extend</code> JSON</p>
+                </div>
+                <div class="space-y-1">
+                  <span class="font-grotesk font-semibold text-ink">css-tailwind</span>
+                  <p class="text-slate">Tailwind v4 <code class="text-terracotta">@theme</code> CSS</p>
+                </div>
+                <div class="space-y-1">
+                  <span class="font-grotesk font-semibold text-ink">tailwind</span>
+                  <p class="text-slate">json-tailwind 的别名</p>
+                </div>
+                <div class="space-y-1">
+                  <span class="font-grotesk font-semibold text-ink">dtcg</span>
+                  <p class="text-slate">W3C DTCG 令牌 JSON</p>
+                </div>
               </div>
             </div>
           </div>
@@ -632,7 +680,7 @@
   <section id="rules" class="py-24 lg:py-32 bg-ink text-limestone">
     <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
       <span class="fade-in font-grotesk text-xs font-medium tracking-[0.2em] uppercase text-terracotta-light">05 — Linting 规则</span>
-      <h2 class="fade-in stagger-1 mt-4 text-3xl lg:text-4xl font-bold tracking-tighter mb-12">八条内置规则</h2>
+      <h2 class="fade-in stagger-1 mt-4 text-3xl lg:text-4xl font-bold tracking-tighter mb-12">十一条内置规则</h2>
 
       <div class="fade-in stagger-2 overflow-x-auto">
         <table class="w-full text-sm">
@@ -684,6 +732,21 @@
               <td class="py-4 pr-6"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs bg-amber-500/10 text-amber-400">警告</span></td>
               <td class="py-4 text-limestone/60">章节出现在规范定义的规范顺序之外</td>
             </tr>
+            <tr class="border-b border-white/[0.04] hover-row">
+              <td class="py-4 pr-6"><code class="font-grotesk text-terracotta-light">unknown-key</code></td>
+              <td class="py-4 pr-6"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs bg-amber-500/10 text-amber-400">警告</span></td>
+              <td class="py-4 text-limestone/60">顶层 YAML 键疑似已知模式键的拼写错误（如 colours → colors）；自定义扩展键保持静默</td>
+            </tr>
+            <tr class="border-b border-white/[0.04] hover-row">
+              <td class="py-4 pr-6"><code class="font-grotesk text-terracotta-light">token-like-ignored</code></td>
+              <td class="py-4 pr-6"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs bg-amber-500/10 text-amber-400">警告</span></td>
+              <td class="py-4 text-limestone/60">未知顶层键的值看起来像令牌（十六进制颜色、字体族、尺寸），暗示被丢弃或拼错</td>
+            </tr>
+            <tr class="hover-row">
+              <td class="py-4 pr-6"><code class="font-grotesk text-terracotta-light">omitted-rules</code></td>
+              <td class="py-4 pr-6"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs bg-blue-500/10 text-blue-400">信息</span></td>
+              <td class="py-4 text-limestone/60">验证 omitted 配置映射中的未知或冗余章节</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -731,11 +794,31 @@
               <span class="font-grotesk text-xs text-slate px-3 py-1 bg-limestone-dark rounded-full whitespace-nowrap shrink-0">作为有效排版接受</span>
             </div>
             <div class="flex items-center justify-between gap-4 py-5 border-b border-ink/[0.08] hover-row px-2">
+              <span class="text-sm font-medium shrink-0">未知动效令牌名称</span>
+              <span class="font-grotesk text-xs text-slate px-3 py-1 bg-limestone-dark rounded-full whitespace-nowrap shrink-0">作为有效动效接受</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-5 border-b border-ink/[0.08] hover-row px-2">
+              <span class="text-sm font-medium shrink-0">分组令牌子映射</span>
+              <span class="font-grotesk text-xs text-slate px-3 py-1 bg-limestone-dark rounded-full whitespace-nowrap shrink-0">展平为点分隔路径</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-5 border-b border-ink/[0.08] hover-row px-2">
+              <span class="text-sm font-medium shrink-0">扁平与分组令牌同名</span>
+              <span class="font-grotesk text-xs text-white px-3 py-1 bg-ink rounded-full whitespace-nowrap shrink-0">错误；拒绝冲突令牌</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-5 border-b border-ink/[0.08] hover-row px-2">
               <span class="text-sm font-medium shrink-0">未知组件属性</span>
               <span class="font-grotesk text-xs text-terracotta px-3 py-1 bg-terracotta/[0.06] rounded-full whitespace-nowrap shrink-0">接受并警告</span>
             </div>
-            <div class="flex items-center justify-between gap-4 py-5 hover-row px-2">
+            <div class="flex items-center justify-between gap-4 py-5 border-b border-ink/[0.08] hover-row px-2">
+              <span class="text-sm font-medium shrink-0">正文中的外部 @ 引用</span>
+              <span class="font-grotesk text-xs text-slate px-3 py-1 bg-limestone-dark rounded-full whitespace-nowrap shrink-0">保留；按需解析</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-5 border-b border-ink/[0.08] hover-row px-2">
               <span class="text-sm font-medium shrink-0">重复章节标题</span>
+              <span class="font-grotesk text-xs text-white px-3 py-1 bg-ink rounded-full whitespace-nowrap shrink-0">错误；拒绝文件</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-5 hover-row px-2">
+              <span class="text-sm font-medium shrink-0">重复顶层 YAML 键</span>
               <span class="font-grotesk text-xs text-white px-3 py-1 bg-ink rounded-full whitespace-nowrap shrink-0">错误；拒绝文件</span>
             </div>
           </div>
@@ -762,9 +845,10 @@
             </div>
             <h3 class="font-grotesk font-semibold tracking-tight">Tailwind 主题</h3>
           </div>
-          <p class="text-sm text-slate leading-relaxed">导出为 Tailwind CSS 主题配置，直接在项目中使用设计令牌。</p>
-          <div class="bg-ink rounded-lg px-4 py-3 overflow-x-auto">
-            <code class="text-xs text-limestone/80 whitespace-nowrap font-grotesk">export --format tailwind</code>
+          <p class="text-sm text-slate leading-relaxed">导出为 Tailwind v3 <code>theme.extend</code> JSON 或 Tailwind v4 <code>@theme</code> CSS，直接在项目中使用设计令牌。</p>
+          <div class="bg-ink rounded-lg px-4 py-3 overflow-x-auto space-y-1">
+            <code class="text-xs text-limestone/80 whitespace-nowrap font-grotesk block">export --format json-tailwind</code>
+            <code class="text-xs text-limestone/80 whitespace-nowrap font-grotesk block">export --format css-tailwind</code>
           </div>
         </div>
         <div class="bg-limestone rounded-xl p-8 border border-ink/[0.04] space-y-4">
