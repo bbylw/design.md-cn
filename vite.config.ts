@@ -1,8 +1,8 @@
 import { defineConfig } from "vite-plus";
 import react from "@vitejs/plugin-react";
 
-// Two static entry points: the landing page and the specification docs.
-// Both are plain HTML, so the output can be served by any static host.
+// Static entry points: the landing page plus one HTML file per docs page.
+// All are plain HTML, so the output can be served by any static host.
 export default defineConfig({
   plugins: [react()],
   server: {
@@ -22,6 +22,11 @@ export default defineConfig({
       input: {
         main: "index.html",
         docs: "docs/index.html",
+        docsImport: "docs/import/index.html",
+        docsSpecification: "docs/specification/index.html",
+        docsUsage: "docs/usage/index.html",
+        docsCli: "docs/cli/index.html",
+        docsLinting: "docs/linting-rules/index.html",
       },
     },
   },

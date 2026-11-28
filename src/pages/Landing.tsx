@@ -215,7 +215,7 @@ export function Landing() {
                 正文解释这些值为什么存在、又该如何应用。
               </p>
               <div className="hero__actions">
-                <a className="btn btn--primary" href="/docs/">
+                <a className="btn btn--primary" href="/docs/specification/">
                   阅读规范
                   <span className="arrow" aria-hidden="true">
                     →
@@ -537,14 +537,14 @@ export function Landing() {
               </p>
             </div>
             <div className="closing__actions">
-              <a className="btn btn--light" href="/docs/">
+              <a className="btn btn--light" href="/docs/specification/">
                 阅读完整规范
                 <span className="arrow" aria-hidden="true">
                   →
                 </span>
               </a>
-              <a className="closing__link" href="/docs/#recommended">
-                查看推荐令牌名
+              <a className="closing__link" href="/docs/">
+                了解什么是 DESIGN.md
               </a>
             </div>
           </div>

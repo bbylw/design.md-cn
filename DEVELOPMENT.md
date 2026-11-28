@@ -5,7 +5,13 @@ DESIGN.md 中文站的开发、构建与部署说明。规范译文见 [README.m
 ## 站点
 
 - 落地页：`/` — 格式介绍、令牌类型、章节结构与扩展行为
-- 文档：`/docs/` — 完整的规范译文，含侧边目录与滚动定位（内容译自 [Google Stitch 的 DESIGN.md 规范](https://stitch.google.com/docs/design-md/specification)）
+- 文档：`/docs/` 起，按 Stitch 目录分为 6 页（内容译自 [Google Stitch 的 DESIGN.md 文档](https://stitch.google.com/docs/design-md/)）：
+  - `/docs/` 什么是 DESIGN.md
+  - `/docs/import/` 从代码库导入
+  - `/docs/specification/` 规范
+  - `/docs/usage/` 查看、编辑与导出
+  - `/docs/cli/` 使用 CLI 校验
+  - `/docs/linting-rules/` Lint 规则
 
 ## 技术栈
 
@@ -32,14 +38,15 @@ bun run check    # 格式化、lint 与类型检查
 
 ```
 index.html            落地页入口
-docs/index.html       文档页入口
+docs/*/index.html     每个文档页一个入口（data-doc-page 指定页面）
 src/main.tsx          落地页挂载
 src/docs-main.tsx     文档页挂载
-src/pages/            Landing、Docs
-src/components/       Header、Footer、CodeBlock
+src/pages/            Landing
+src/docs/             文档页面、目录与示例
+src/components/       Header、Footer、CodeBlock、DocsLayout
 src/styles/           base.css、landing.css、docs.css
 public/favicon.svg
-vite.config.ts        双入口 + Vite+ 配置
+vite.config.ts        多入口 + Vite+ 配置
 ```
 
 构建为两个静态 HTML 入口，可直接部署到任意静态托管（GitHub Pages、Cloudflare Pages 等）。

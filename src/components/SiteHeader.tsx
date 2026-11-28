@@ -12,9 +12,9 @@ const landingLinks = [
 ];
 
 const docsLinks = [
-  { href: "/docs/#tokens", label: "设计令牌" },
-  { href: "/docs/#sections", label: "章节" },
-  { href: "/docs/#unknown", label: "未知内容" },
+  { href: "/docs/", label: "文档" },
+  { href: "/docs/specification/", label: "规范" },
+  { href: "/docs/cli/", label: "CLI" },
 ];
 
 export function SiteHeader({ variant = "landing" }: SiteHeaderProps) {
@@ -55,7 +55,10 @@ export function SiteHeader({ variant = "landing" }: SiteHeaderProps) {
             </a>
           )}
         </nav>
-        <a className="btn btn--primary site-header__cta" href={variant === "docs" ? "/" : "/docs/"}>
+        <a
+          className="btn btn--primary site-header__cta"
+          href={variant === "docs" ? "/" : "/docs/specification/"}
+        >
           {variant === "docs" ? "返回首页" : "阅读规范"}
         </a>
       </div>

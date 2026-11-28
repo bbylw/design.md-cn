@@ -383,6 +383,213 @@ td code {
   margin: 0;
 }
 
+/* Page navigation ------------------------------------------------- */
+
+.docs-group {
+  border: 0;
+}
+
+.docs-group__summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.65rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.docs-group__summary::-webkit-details-marker {
+  display: none;
+}
+
+.docs-group__summary svg {
+  width: 14px;
+  height: 14px;
+  color: var(--slate);
+  transition: transform 0.2s var(--ease);
+}
+
+.docs-group[open] .docs-group__summary svg {
+  transform: rotate(180deg);
+}
+
+.docs-pages {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.35rem;
+  display: grid;
+  gap: 2px;
+}
+
+.docs-pages a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink);
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.docs-pages a:hover {
+  background: rgba(26, 28, 30, 0.045);
+}
+
+.docs-pages a.is-current {
+  background: rgba(184, 66, 46, 0.1);
+  color: var(--terracotta-dark);
+  font-weight: 600;
+}
+
+.docs-toc {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.docs-toc__label {
+  padding-left: 0.65rem;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(108, 114, 120, 0.8);
+}
+
+.docs-toc .docs-nav__group:first-child {
+  border-top: 0;
+  padding-top: 0.2rem;
+}
+
+.docs-mobile-nav .docs-pages {
+  margin-bottom: 0.75rem;
+}
+
+.docs-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.docs-pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: border-color 0.2s var(--ease);
+}
+
+.docs-pager__link span {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.docs-pager__link:hover {
+  border-color: var(--ink);
+}
+
+.docs-pager__link--next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.docs-footer-note {
+  margin-top: 2rem;
+}
+
+/* Lists, rules and severity --------------------------------------- */
+
+.doc-list {
+  margin: 0.4rem 0 1.1rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  color: #41474c;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.doc-list li::marker {
+  color: var(--terracotta);
+}
+
+.doc-section--intro {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.doc-rule__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.doc-rule h2 {
+  margin-bottom: 0;
+}
+
+.doc-rule h2 code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.severity {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.severity--error {
+  background: rgba(184, 66, 46, 0.12);
+  color: var(--terracotta-dark);
+}
+
+.severity--warning {
+  background: rgba(178, 122, 32, 0.14);
+  color: #8a5a12;
+}
+
+.severity--info {
+  background: rgba(45, 98, 160, 0.12);
+  color: #2d5f95;
+}
+
+.doc-resolution {
+  border-left: 2px solid var(--terracotta);
+  background: rgba(184, 66, 46, 0.035);
+  padding: 0.8rem 1rem;
+  font-size: 0.92rem !important;
+}
+
 /* Responsive ------------------------------------------------------ */
 
 @media (max-width: 1024px) {
@@ -419,6 +626,15 @@ td code {
 @media (max-width: 560px) {
   .docs-hero__meta span + span::before {
     display: none;
+  }
+
+  .docs-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .docs-pager__link--next {
+    align-items: flex-start;
+    text-align: left;
   }
 
   .docs-footer-note {

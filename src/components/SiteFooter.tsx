@@ -1,8 +1,8 @@
 const specLinks = [
-  { href: "/docs/#tokens", label: "设计令牌" },
-  { href: "/docs/#token-types", label: "令牌类型" },
-  { href: "/docs/#sections", label: "章节结构" },
-  { href: "/docs/#unknown", label: "未知内容处理" },
+  { href: "/docs/", label: "什么是 DESIGN.md" },
+  { href: "/docs/specification/", label: "规范" },
+  { href: "/docs/cli/", label: "使用 CLI 校验" },
+  { href: "/docs/linting-rules/", label: "Lint 规则" },
 ];
 
 const resourceLinks = [
@@ -29,7 +29,7 @@ export function SiteFooter() {
             </p>
           </div>
           <div>
-            <h4>规范</h4>
+            <h4>文档</h4>
             <ul>
               {specLinks.map((link) => (
                 <li key={link.href}>
